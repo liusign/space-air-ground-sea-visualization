@@ -1,6 +1,6 @@
 # Space-Air-Ground-Sea Visualization
 
-Space-air-ground-sea visualization web application (FAR-PAC Simulation, English Edition).
+Space-air-ground-sea visualization web application.
 
 ## Citation
 
