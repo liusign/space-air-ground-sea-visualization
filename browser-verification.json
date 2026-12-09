@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "scene": "small",
+      "nodes": 6,
+      "status": "PASS"
+    },
+    {
+      "scene": "medium",
+      "nodes": 10,
+      "status": "PASS"
+    },
+    {
+      "scene": "large",
+      "nodes": 14,
+      "status": "PASS"
+    },
+    {
+      "scene": "small",
+      "nodes": 6,
+      "status": "PASS"
+    }
+  ],
+  "browserErrors": [],
+  "checks": [
+    "offline WebGL",
+    "exact scene data",
+    "single renderer",
+    "scene reset and autoplay",
+    "play/pause/speed/scrub",
+    "2D/3D",
+    "four cameras",
+    "daylight/sunset",
+    "header at 1100 and 1440 pixels",
+    "refresh",
+    "back/forward",
+    "invalid parameter fallback",
+    "switch from 2D"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "checks": [
+    "English visible text",
+    "English tooltips and accessibility labels",
+    "English descriptions for all slots",
+    "sidebar and node inspector",
+    "toolbar fits 1100/1440/1920",
+    "no browser errors"
+  ]
+}

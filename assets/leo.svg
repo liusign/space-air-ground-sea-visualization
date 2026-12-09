@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 80" role="img" aria-label="LEO"><defs><linearGradient id="body" x2="0.3" y2="1"><stop stop-color="#d7c3ff"/><stop offset="1" stop-color="#9470bc"/></linearGradient></defs><path d="M19 42H89" stroke="#d3c0ef" stroke-width="4"/>
+<g fill="#25497d" stroke="#ad9de5" stroke-width="1.5"><path d="M3 24H35V59H3ZM73 24H105V59H73Z"/></g>
+<path d="M14 24V59M25 24V59M84 24V59M95 24V59M3 36H35M3 47H35M73 36H105M73 47H105" stroke="#78a2d7" stroke-width="1"/>
+<path d="M42 28 55 22 68 28V55L55 62 42 55Z" fill="url(#body)"/><path d="M55 22V62M42 28 55 35 68 28" fill="none" stroke="#ead7ff"/>
+<path d="M48 18Q55 29 65 18Z" fill="#e0ddf8"/><path d="M56 18V10M53 10H59" stroke="#e8e5ff" stroke-width="2"/></svg>

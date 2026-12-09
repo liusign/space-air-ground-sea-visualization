@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAR-PAC Simulation · English Edition</title>
+  <link rel="stylesheet" href="styles.css?v=coastal-multihop-v6">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <label class="scenario-control" title="Agent counts exclude the fixed shore station. Switching restarts playback.">
+        <span>Size</span>
+        <select id="scenario-select" aria-label="Select scenario size">
+          <option value="small">Small · 5 agents</option>
+          <option value="medium">Medium · 9 agents</option>
+          <option value="large" selected>Large · 13 agents</option>
+        </select>
+      </label>
+      <div class="brand-block">
+        <span class="brand-mark">FP</span>
+        <div>
+          <!-- <h1>Space-Air-Sea Simulation</h1> -->
+          <p id="scenario-label">FAR-PAC · Strong non-IID · Large</p>
+        </div>
+      </div>
+      <div class="run-status">
+        <span class="status-dot"></span>
+        <!-- <span>Controlled routing · Recorded transfers</span> -->
+        <span class="divider"></span>
+        <button type="button" id="capture-jpg" title="Save the current 3D scene as a 4K JPG (3840 pixels on the long edge)">Screenshot</button>
+        <button type="button" id="record-video" title="Record a 2048P scene video without interface controls">Record</button>
+        <span id="clock-label">Slot 001 / 150</span>
+      </div>
+      <nav class="view-actions" aria-label="View controls">
+        <button type="button" id="expand-scene" aria-pressed="false" title="Hide the metrics sidebar and expand the scene">⛶ <span>Expand scene</span></button>
+        <button type="button" id="enable-3d" aria-pressed="false" title="Enable the WebGL 3D view">3D <span>3D view</span></button>
+        <button type="button" id="layout-mode" hidden title="Switch between original coordinates and presentation layout">⇄ <span>Original positions</span></button>
+        <button type="button" id="presentation-camera" hidden title="Expand the scene and restore the recording view">▣ <span>Frame scene</span></button>
+        <button type="button" id="reset-camera" hidden title="Reset the 3D camera">⌂ <span>Reset camera</span></button>
+        <button type="button" id="toggle-labels" aria-pressed="true" hidden class="active" title="Show or hide node labels">Aa <span>Labels</span></button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section id="scene-panel" aria-label="Space-air-sea 3D simulation">
+        <div id="scene-container" aria-hidden="true"></div>
+        <!-- <div id="replay-story" aria-live="polite"><small>Environment replay · Controlled routing · Extended deadlines</small><strong id="stage-title">Preparing tasks</strong><span id="stage-detail">Waiting for the first transfers</span></div> -->
+        <div id="coastal-camera-controls" hidden aria-label="Scene cameras">
+          <button id="camera-controls-toggle" type="button" aria-expanded="true" aria-controls="camera-controls-content" aria-label="Collapse camera controls" title="Collapse camera controls (H)">‹</button>
+          <div id="camera-controls-content">
+          <label class="style-control">Scene <select id="scene-style" aria-label="Lighting style"><option value="daylight">Daylight bay</option><option value="sunset">Warm sunset</option></select></label>
+          <label class="style-control">Links <select id="traffic-mode" aria-label="Traffic mode"><option value="record" selected>Recorded multi-hop replay</option></select></label>
+          <span id="camera-shot-name">Coastal overview</span>
+          <button id="camera-overview" type="button">Overview</button>
+          <button id="camera-ship" type="button">Surface</button>
+          <button id="camera-underwater" type="button">Underwater</button>
+          <button id="camera-coast" type="button">Shore</button>
+          <button id="camera-tour" type="button" aria-pressed="false">▶ Camera tour</button>
+          <button id="camera-clean" type="button" aria-pressed="false">Clean view</button>
+          </div>
+        </div>
+        <div id="view-status" role="status" hidden><span id="view-status-text"></span><button id="dismiss-view-status" type="button" aria-label="Dismiss notification">×</button></div>
+        <div id="scene-fallback" aria-hidden="true">
+          <div class="fallback-title">FAR-PAC / Space-Air-Sea Network</div>
+          <svg id="fallback-network" viewBox="0 0 1000 620" role="img" aria-label="Space-air-sea network replay">
+            <defs>
+              <filter id="node-glow"><feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+              <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#79ddd2"></path></marker>
+            </defs>
+            <g id="fallback-guides"></g>
+            <g id="fallback-links"></g>
+            <g id="fallback-nodes"></g>
+          </svg>
+          <p>Loading replay data...</p>
+        </div>
+        <div class="layer-scale" aria-hidden="true">
+          <span class="space">Space</span>
+          <span class="air">Air</span>
+          <span class="sea">Surface</span>
+          <span class="underwater">Underwater</span>
+        </div>
+</section>
+
+      <aside class="telemetry" aria-label="Live simulation metrics">
+        <section class="telemetry-section overview-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">SYSTEM STATE</span>
+              <h2>System status</h2>
+            </div>
+            <span id="episode-seed">Seed 10000</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric primary">
+              <span>Task completion</span>
+              <strong id="metric-completion">0.0%</strong>
+              <small>Completed / generated</small>
+            </div>
+            <div class="metric">
+              <span>Mean AoI</span>
+              <strong id="metric-aoi">0.00</strong>
+              <small>time slots</small>
+            </div>
+            <div class="metric">
+              <span>Deadline violations</span>
+              <strong id="metric-deadline">0.0%</strong>
+              <small>Lower is better</small>
+            </div>
+            <div class="metric">
+              <span>Secure delivery</span>
+              <strong id="metric-secure">0.0%</strong>
+              <small>secure delivery</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="telemetry-section flow-section">
+          <div class="section-heading compact">
+            <div>
+              <span class="eyebrow">TASK FLOW</span>
+              <h2>Task flow and queues</h2>
+            </div>
+            <span id="task-count">0 tasks in transit</span>
+          </div>
+          <div class="flow-strip">
+            <div><span>AUV</span><strong id="queue-auv">0</strong></div>
+            <i>→</i>
+            <div><span>USV</span><strong id="queue-usv">0</strong></div>
+            <i>→</i>
+            <div><span>UAV</span><strong id="queue-uav">0</strong></div>
+            <i>→</i>
+            <div><span>LEO/Shore</span><strong id="queue-terminal">0</strong></div>
+          </div>
+          <dl class="event-list">
+            <div><dt>Generated</dt><dd id="generated-count">0</dd></div>
+            <div><dt>Completed</dt><dd id="completed-count">0</dd></div>
+            <div><dt>Timed out</dt><dd id="timeout-count">0</dd></div>
+            <div><dt>Contact outages</dt><dd id="outage-count">0</dd></div>
+            <div><dt>Energy consumed</dt><dd id="energy-count">0.0</dd></div>
+          </dl>
+        </section>
+
+        <section class="telemetry-section inspector-section">
+          <div class="section-heading compact">
+            <div>
+              <span class="eyebrow">INSPECTOR</span>
+              <h2 id="inspector-title">Select a node</h2>
+            </div>
+            <span id="inspector-role">NODE</span>
+          </div>
+          <div id="inspector-empty">Click a device to inspect its queue, CPU load, energy and current action.</div>
+          <dl id="inspector-data" class="inspector-data" hidden>
+            <div><dt>Queue occupancy</dt><dd id="node-queue">0 / 20</dd></div>
+            <div><dt>CPU load</dt><dd id="node-load">0%</dd></div>
+            <div><dt>Remaining energy</dt><dd id="node-energy">0%</dd></div>
+            <div><dt>Policy action</dt><dd id="node-action">hold</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="playback">
+      <button type="button" id="play-toggle" class="play-button" title="Play or pause the replay" aria-label="Play replay">▶</button>
+      <button type="button" id="step-back" class="icon-button" title="Previous time slot" aria-label="Previous time slot">‹</button>
+      <button type="button" id="step-forward" class="icon-button" title="Next time slot" aria-label="Next time slot">›</button>
+      <div class="timeline-block">
+        <div class="timeline-meta">
+          <span id="timeline-current">00:01</span>
+          <span id="timeline-event">Initializing</span>
+          <span id="timeline-duration">02:30</span>
+        </div>
+        <input id="timeline" type="range" min="0" max="149" value="0" aria-label="Replay timeline">
+      </div>
+      <label class="speed-control">
+        <span>Speed</span>
+        <select id="speed-select" aria-label="Playback speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+      <div class="data-source">
+        <span>Data source</span>
+        <strong id="traffic-source">Environment transfers · Controlled routing</strong>
+      </div>
+    </footer>
+  </div>
+  <div id="runtime-error" hidden><strong>Replay failed to load</strong><span id="runtime-error-text"></span><small>Check the browser console or open the page through a local HTTP server.</small></div>
+  <div id="loading-screen"><span class="loader"></span><p>Loading simulation replay...</p></div>
+  <script>
+    window.addEventListener('error', function (event) {
+      var box = document.getElementById('runtime-error');
+      var text = document.getElementById('runtime-error-text');
+      var loading = document.getElementById('loading-screen');
+      if (box && text) { text.textContent = event.message || 'JavaScript error'; box.hidden = false; }
+      if (loading) loading.classList.add('hidden');
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      var box = document.getElementById('runtime-error');
+      var text = document.getElementById('runtime-error-text');
+      var loading = document.getElementById('loading-screen');
+      if (box && text) { text.textContent = String(event.reason || 'Promise rejected'); box.hidden = false; }
+      if (loading) loading.classList.add('hidden');
+    });
+  </script>
+  <script src="replay-data.js"></script>
+  <script src="scene-switcher.js"></script>
+  <script src="screenshot.js"></script>
+  <script src="recording.js"></script>
+  <script src="task-links.js?v=coastal-multihop-v6"></script>
+  <script src="camera-controls.js?v=coastal-multihop-v6"></script>
+  <script src="fallback.js?v=coastal-multihop-v6"></script>
+  <script src="ocean-layout.js"></script>
+  <script>
+    document.getElementById('expand-scene').addEventListener('click', function () {
+      var expanded = document.getElementById('app').classList.toggle('expanded');
+      this.setAttribute('aria-pressed', String(expanded));
+      this.classList.toggle('active', expanded);
+      this.querySelector('span').textContent = expanded ? 'Show metrics' : 'Expand scene';
+      window.dispatchEvent(new Event('resize'));
+    });
+    document.addEventListener('keydown', function(e) {
+      if(e.key === 'Escape' && document.getElementById('app').classList.contains('expanded')) document.getElementById('expand-scene').click();
+    });
+  </script>
+</body>
+</html>

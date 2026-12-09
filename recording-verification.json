@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "scene": "small",
+      "full": false,
+      "file": "C:\\Users\\11812\\Documents\\Codex\\2026-11-17\\li\\outputs\\english\\small_3640x2048_6s_2026-11-18T13-53-13-217Z.mp4",
+      "bytes": 12883254
+    },
+    {
+      "scene": "medium",
+      "full": false,
+      "file": "C:\\Users\\11812\\Documents\\Codex\\2026-11-17\\li\\outputs\\english\\medium_3640x2048_6s_2026-11-18T13-53-21-333Z.mp4",
+      "bytes": 15695447
+    },
+    {
+      "scene": "large",
+      "full": false,
+      "file": "C:\\Users\\11812\\Documents\\Codex\\2026-11-17\\li\\outputs\\english\\large_3640x2048_6s_2026-11-18T13-53-29-299Z.mp4",
+      "bytes": 17692939
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "native 3640x2048 rendering",
+    "all scene downloads",
+    "1x reset",
+    "fixed projection across resize",
+    "node labels",
+    "controls restored",
+    "early stop",
+    "repeat recording",
+    "2D guidance"
+  ]
+}
